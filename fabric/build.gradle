@@ -1,16 +1,17 @@
+
 plugins {
-    id 'multiloader-loader'
     id 'net.fabricmc.fabric-loom'
+}
+
+base {
+    archivesName = "${mod_id}-${project.name}"
 }
 
 repositories {
     maven { url "https://thedarkcolour.github.io/KotlinForForge/" }
-
     maven { url "https://maven.isxander.dev/releases" }
     maven { url "https://maven.quiltmc.org/repository/release/" }
     maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
-    maven { url "https://maven.quiltmc.org/repository/release/" }
-
     maven { url "https://maven.terraformersmc.com/" }
 }
 
@@ -22,17 +23,48 @@ dependencies {
     implementation("com.terraformersmc:modmenu:${modmenu_version}") {
         exclude module: "fabric-api"
     }
+
     implementation("dev.isxander:yet-another-config-lib:${yacl_version}-fabric")
     include("dev.isxander:yet-another-config-lib:${yacl_version}-fabric")
+
     runtimeOnly("org.quiltmc.parsers:json:0.3.1")
     runtimeOnly("org.quiltmc.parsers:gson:0.3.1")
 }
 
-loom {
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
-        accessWidenerPath.set(aw)
+
+processResources {
+    def expandProps = [
+            'version'                    : project.version,
+            'group'                      : project.group,
+            'minecraft_version'          : minecraft_version,
+            'minecraft_version_range'    : minecraft_version_range,
+            'fabric_version'             : fabric_version,
+            'fabric_loader_version'      : fabric_loader_version,
+            'mod_name'                   : mod_name,
+            'mod_author'                 : mod_author,
+            'mod_id'                     : mod_id,
+            'license'                    : license,
+            'description'                : project.description,
+            'credits'                    : credits,
+            'java_version'               : java_version,
+            'yacl_version'               : yacl_version,
+            'modmenu_version'            : modmenu_version,
+            'discordAnnouncementIconURL' : discordAnnouncementIconURL
+    ]
+
+    def jsonExpandProps = expandProps.collectEntries { key, value ->
+        [(key): value instanceof String ? value.replace("\n", "\\\\n") : value]
     }
+
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', '*.mixins.json']) {
+        expand jsonExpandProps
+    }
+
+    inputs.properties(expandProps)
+}
+
+
+loom {
     runs {
         client {
             client()
@@ -40,30 +72,12 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/client')
         }
+
         server {
             server()
             setConfigName('Fabric Server')
             ideConfigGenerated(true)
             runDir('runs/server')
-        }
-    }
-}
-
-// Implement mcgradleconventions loader attribute
-def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
-    configurations.named("$variant") {
-        attributes {
-            attribute(loaderAttribute, 'fabric')
-        }
-    }
-}
-sourceSets.configureEach {
-    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
-        configurations.named("$variant") {
-            attributes {
-                attribute(loaderAttribute, 'fabric')
-            }
         }
     }
 }

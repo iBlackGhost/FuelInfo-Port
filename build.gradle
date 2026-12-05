@@ -1,6 +1,5 @@
 
 plugins {
-    // see https://fabricmc.net/develop/ for new versions
     id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply false
     id "me.modmuss50.mod-publish-plugin" version "0.5.1"
 }
@@ -59,6 +58,8 @@ publishMods {
         username = "${mod_name}"
         avatarUrl = "${discordAnnouncementIconURL}"
 
-        content = changelog.map { "# " + (mod_name as String) + " " + (project.version as String) + " has been released \n" + it}
+        content = changelog.map {
+            "# " + (mod_name as String) + " " + (project.version as String) + " has been released \n" + it
+        }
     }
 }
