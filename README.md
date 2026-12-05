@@ -66,6 +66,9 @@ A successful build will display:
 ```text
 BUILD SUCCESSFUL
 ```
+
+---
+
 ### Troubleshooting
 
 #### Out of Memory during compilation
@@ -78,21 +81,21 @@ Vineflower ran out of memory during decompilation. Try again.
 
 you may need to increase the maximum memory allocated to the Java Virtual Machine (JVM).
 
-Set the `_JAVA_OPTIONS` environment variable to allocate up to 8 GB of RAM:
+Set the `_JAVA_OPTIONS` environment variable to allocate up to 4 GB of RAM:
 
 **Windows (Command Prompt):**
 ```cmd
-set _JAVA_OPTIONS=-Xmx8G
+set _JAVA_OPTIONS=-Xmx4G
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:_JAVA_OPTIONS="-Xmx8G"
+$env:_JAVA_OPTIONS="-Xmx4G"
 ```
 
 **Linux / macOS (Bash):**
 ```bash
-export _JAVA_OPTIONS="-Xmx8G"
+export _JAVA_OPTIONS="-Xmx4G"
 ```
 
 **Linux (Fish):**
@@ -100,8 +103,6 @@ export _JAVA_OPTIONS="-Xmx8G"
 set -x _JAVA_OPTIONS -Xmx8G
 ```
 
-After setting the variable, run the build command again in the same terminal.
+After setting the variable, run the build command again in the terminal.
 
 **Note:** Adjust the memory allocation according to your available system RAM. You do not need to set this variable unless you encounter memory-related build errors.
-
-**Note:** This repository only supports Fabric.
