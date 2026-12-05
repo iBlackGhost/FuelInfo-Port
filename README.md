@@ -6,7 +6,7 @@ This repository contains an unofficial port of FuelInfo for Minecraft 26.3, excl
 
 **Original project:** https://github.com/Luligabi1/FuelInfo
 
-This port is independently maintained and is not affiliated with or endorsed by the original author.
+This is an unofficial, independent port and is not affiliated with or endorsed by the original author. It is provided as-is.
 
 Original project licensed under the Apache License 2.0.  
 See [LICENSE](LICENSE) for the license text.
@@ -76,7 +76,7 @@ BUILD SUCCESSFUL
 If the build fails with an error such as:
 
 ```text
-Vineflower ran out of memory during decompilation. Try again.
+`OutOfMemoryError`, `Java heap space` or `ran out of memory during compilation` try increasing the Java heap allocation.
 ```
 
 you may need to increase the maximum memory allocated to the Java Virtual Machine (JVM).
