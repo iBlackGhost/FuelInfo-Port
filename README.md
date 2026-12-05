@@ -69,7 +69,7 @@ BUILD SUCCESSFUL
 
 ---
 
-### Troubleshooting
+## Troubleshooting
 
 #### Out of Memory during compilation
 
