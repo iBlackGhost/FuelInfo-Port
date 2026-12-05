@@ -28,10 +28,15 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ConditionalV
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.Difference;
+import net.minecraft.world.level.storage.loot.providers.number.ints.FloorModulus;
 import net.minecraft.world.level.storage.loot.providers.number.ints.FloorQuotient;
 import net.minecraft.world.level.storage.loot.providers.number.ints.Maximum;
 import net.minecraft.world.level.storage.loot.providers.number.ints.Minimum;
 import net.minecraft.world.level.storage.loot.providers.number.ints.Modulus;
+import net.minecraft.world.level.storage.loot.providers.number.ints.Negate;
+import net.minecraft.world.level.storage.loot.providers.number.ints.Product;
+import net.minecraft.world.level.storage.loot.providers.number.ints.Quotient;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.level.storage.loot.providers.number.ints.Sum;
 
@@ -128,10 +133,21 @@ public class AbstractFurnaceMenuHook {
 
         float currentStackTime = (data.get(3) - data.get(2));
         float remainingStacksTime = (data.get(3) * (inputStack.getCount() - 1));
-        int time = Math.round((currentStackTime + remainingStacksTime) / tickrate);
+        float totalRequiredTicks = currentStackTime + remainingStacksTime;
+
+        ItemStack fuelStack = menu.getSlot(1).getItem();
+        int fuelTicksInSlot = getBurnDuration(fuelStack) * fuelStack.getCount();
+        if (isSpecialFurnace(menu)) {
+            fuelTicksInSlot /= 2;
+        }
+        float availableFuelTicks = data.get(0) + fuelTicksInSlot;
+        float effectiveTotalTicks = Math.min(totalRequiredTicks, availableFuelTicks);
+        float effectiveCurrentTicks = Math.min(currentStackTime, availableFuelTicks);
+
+        int time = Math.round(effectiveTotalTicks / tickrate);
 
         boolean isIndividualTime = Minecraft.getInstance().hasShiftDown();
-        Pair<String, String> timePair = TimerUtil.getTime(isIndividualTime ? Math.round(currentStackTime / tickrate) : time);
+        Pair<String, String> timePair = TimerUtil.getTime(isIndividualTime ? Math.round(effectiveCurrentTicks / tickrate) : time);
 
         timeText = Component.translatable(
             "message.fuelinfo.timer" + (isIndividualTime ? ".current" : ""),
@@ -185,10 +201,17 @@ public class AbstractFurnaceMenuHook {
     private static int evaluateBaseContextInt(ContextIntProvider provider) {
         return switch (provider) {
             case ConstantValue(int value) -> value;
+            case Quotient(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) -> {
+                int divisor = evaluateBaseContextInt(right.value());
+                yield divisor != 0 ? evaluateBaseContextInt(left.value()) / divisor : 0;
+            }
             case FloorQuotient(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) -> {
                 int divisor = evaluateBaseContextInt(right.value());
                 yield divisor != 0 ? Math.floorDiv(evaluateBaseContextInt(left.value()), divisor) : 0;
             }
+            case Difference(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) ->
+                evaluateBaseContextInt(left.value()) - evaluateBaseContextInt(right.value());
+            case Negate(Holder<ContextIntProvider> input) -> -evaluateBaseContextInt(input.value());
             case ConditionalValue(var ignoredCondition, Holder<ContextIntProvider> ignoredOnTrue, Holder<ContextIntProvider> onFalse) ->
                 // Evaluate the normal-furnace branch so toBeConsumedFuelTicks stays in base 200-tick-per-item units.
                 evaluateBaseContextInt(onFalse.value());
@@ -196,6 +219,17 @@ public class AbstractFurnaceMenuHook {
             case Modulus(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) -> {
                 int divisor = evaluateBaseContextInt(right.value());
                 yield divisor != 0 ? evaluateBaseContextInt(left.value()) % divisor : 0;
+            }
+            case FloorModulus(Holder<ContextIntProvider> left, Holder<ContextIntProvider> right) -> {
+                int divisor = evaluateBaseContextInt(right.value());
+                yield divisor != 0 ? Math.floorMod(evaluateBaseContextInt(left.value()), divisor) : 0;
+            }
+            case Product(var inputs) -> {
+                int product = 1;
+                for (Holder<ContextIntProvider> h : inputs) {
+                    product *= evaluateBaseContextInt(h.value());
+                }
+                yield product;
             }
             case Sum(var inputs) -> {
                 int sum = 0;
