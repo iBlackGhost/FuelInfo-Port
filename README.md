@@ -66,5 +66,42 @@ A successful build will display:
 ```text
 BUILD SUCCESSFUL
 ```
+### Troubleshooting
 
-**Note:** This repository only supports Fabric. NeoForge is not supported by this port.
+#### Out of Memory during compilation
+
+If the build fails with an error such as:
+
+```text
+Vineflower ran out of memory during decompilation. Try again.
+```
+
+you may need to increase the maximum memory allocated to the Java Virtual Machine (JVM).
+
+Set the `_JAVA_OPTIONS` environment variable to allocate up to 8 GB of RAM:
+
+**Windows (Command Prompt):**
+```cmd
+set _JAVA_OPTIONS=-Xmx8G
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:_JAVA_OPTIONS="-Xmx8G"
+```
+
+**Linux / macOS (Bash):**
+```bash
+export _JAVA_OPTIONS="-Xmx8G"
+```
+
+**Linux (Fish):**
+```fish
+set -x _JAVA_OPTIONS -Xmx8G
+```
+
+After setting the variable, run the build command again in the same terminal.
+
+**Note:** Adjust the memory allocation according to your available system RAM. You do not need to set this variable unless you encounter memory-related build errors.
+
+**Note:** This repository only supports Fabric.
