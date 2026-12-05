@@ -1,15 +1,70 @@
-# FuelInfo — Unofficial Minecraft 26.3 Port
+# FuelInfo — Unofficial Minecraft 26.3 Fabric Port
 
-This repository contains an unofficial port of FuelInfo for Minecraft 26.3.
+This repository contains an unofficial port of FuelInfo for Minecraft 26.3, exclusively for **Fabric**.
 
 **Original author:** [Luligabi1](https://github.com/Luligabi1)
 
 **Original project:** https://github.com/Luligabi1/FuelInfo
 
-This port is independently maintained and is not affiliated with
-or endorsed by the original author.
+This port is independently maintained and is not affiliated with or endorsed by the original author.
 
-Original project licensed under the Apache License 2.0.
+Original project licensed under the Apache License 2.0.  
 See [LICENSE](LICENSE) for the license text.
 
 ---
+
+## Installation
+
+You can either download a precompiled JAR or build the mod yourself.
+
+### Option 1: Download a precompiled JAR
+
+If you don't want to compile the mod yourself, simply download the latest `.jar` file from the repository's [Releases](https://github.com/iBlackGhost/FuelInfo-Port/releases) page.
+
+Place the downloaded JAR in your Minecraft instance's `mods` folder.
+
+### Option 2: Build from Source
+
+#### Requirements
+
+- Java Development Kit (JDK) 25
+- Git
+
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/iBlackGhost/FuelInfo-Port.git
+cd FuelInfo-Port
+```
+
+#### 2. Build the Fabric version
+
+**Windows:**
+
+```cmd
+gradlew :fabric:build
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew :fabric:build
+```
+
+#### 3. Find the compiled JAR
+
+After a successful build, the compiled JAR will be available in:
+
+```text
+fabric/build/libs/
+```
+
+Choose the regular `.jar` file (not the `-sources` or `-dev` variants) and place it in your Minecraft instance's `mods` folder.
+
+A successful build will display:
+
+```text
+BUILD SUCCESSFUL
+```
+
+**Note:** This repository only supports Fabric. NeoForge is not supported by this port.
