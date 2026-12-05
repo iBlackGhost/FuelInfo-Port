@@ -100,7 +100,7 @@ export _JAVA_OPTIONS="-Xmx4G"
 
 **Linux (Fish):**
 ```fish
-set -x _JAVA_OPTIONS -Xmx8G
+set -x _JAVA_OPTIONS -Xmx4G
 ```
 
 After setting the variable, run the build command again in the terminal.
