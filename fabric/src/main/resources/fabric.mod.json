@@ -15,8 +15,7 @@
     ],
     "contact": {
         "homepage": "https://github.com/iBlackGhost/FuelInfo-Port",
-        "repo": "https://github.com/Luligabi1/FuelInfo",
-        "issues": "https://github.com/Luligabi1/FuelInfo/issues/"
+        "repo": "https://github.com/iBlackGhost/FuelInfo-Port",
     },
     "license": "${license}",
     "icon": "assets/${mod_id}/icon.png",
