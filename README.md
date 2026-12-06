@@ -4,7 +4,7 @@ This repository contains an unofficial port of FuelInfo for Minecraft 26.3, excl
 
 **Original author:** [Luligabi1](https://github.com/Luligabi1)
 
-**Original project:** https://github.com/Luligabi1/FuelInfo
+**Original project:** [https://github.com/Luligabi1/FuelInfo](https://github.com/Luligabi1/FuelInfo)
 
 This is an unofficial, independent port and is not affiliated with or endorsed by the original author. It is provided as-is.
 
@@ -73,36 +73,27 @@ BUILD SUCCESSFUL
 
 #### Out of Memory during compilation
 
-If the build fails with an error such as:
-
-```text
-`OutOfMemoryError`, `Java heap space` or `ran out of memory during compilation` try increasing the Java heap allocation.
-```
-
-you may need to increase the maximum memory allocated to the Java Virtual Machine (JVM).
+If the build fails with an error such as `OutOfMemoryError`, `Java heap space` or `ran out of memory during compilation`, you may need to increase the maximum memory allocated to the Java Virtual Machine (JVM).
 
 Set the `_JAVA_OPTIONS` environment variable to allocate up to 4 GB of RAM:
 
 **Windows (Command Prompt):**
+
 ```cmd
 set _JAVA_OPTIONS=-Xmx4G
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 $env:_JAVA_OPTIONS="-Xmx4G"
 ```
 
 **Linux / macOS (Bash):**
+
 ```bash
 export _JAVA_OPTIONS="-Xmx4G"
 ```
-
-**Linux (Fish):**
-```fish
-set -x _JAVA_OPTIONS -Xmx4G
-```
-
 After setting the variable, run the build command again in the terminal.
 
-**Note:** Adjust the memory allocation according to your available system RAM. You do not need to set this variable unless you encounter memory-related build errors.
+**Note:** Adjust the memory allocation according to your
