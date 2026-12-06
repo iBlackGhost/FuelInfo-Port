@@ -96,4 +96,4 @@ export _JAVA_OPTIONS="-Xmx4G"
 ```
 After setting the variable, run the build command again in the terminal.
 
-**Note:** Adjust the memory allocation according to your
+**Note:** Adjust the memory allocation according to your system's available RAM.
